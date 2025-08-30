@@ -1,0 +1,269 @@
+/* Container global */
+.notre-approche-section {
+  padding: 5rem 2rem;
+  background-color: #f9f9f9;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.approche-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.title-wrapper {
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+}
+
+.text-accent {
+  color: #6c5ce7;
+  background: linear-gradient(90deg, #6c5ce7, #8c7ae6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* Ajout pour les navigateurs non WebKit */
+}
+
+/* Tags */
+.mood-tags {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  position: absolute;
+  top: -30px;
+  right: 10%;
+  transform: rotate(5deg);
+}
+
+.mood-tag {
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tag-funny { 
+  background-color: #E3D0FF; 
+  color: #6c5ce7;
+}
+.tag-enjoy { 
+  background-color: #FFE382; 
+  color: #d6a800;
+}
+.tag-happy { 
+  background-color: #6c5ce7; 
+  color: #ffffff;
+}
+
+.mood-tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Cards grid */
+.approche-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.approche-card {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 350px;
+}
+
+.card-inner {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card-pedagogique .card-gradient {
+  background: #E3D0FF;
+}
+
+.card-innovation .card-gradient {
+  background: #6c5ce7;
+}
+
+.card-creatif .card-gradient {
+  background: #FFE382;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.card-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.5;
+}
+
+.card-pattern.circles {
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='100' cy='100' r='60' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='100' cy='100' r='40' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='100' cy='100' r='20' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
+  background-size: 60%;
+  background-position: right -30px;
+  background-repeat: no-repeat;
+}
+
+.card-pattern.waves {
+  background-image: url("data:image/svg+xml,%3Csvg width='400' height='200' viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,50 C50,30 50,70 100,50 C150,30 150,70 200,50 C250,30 250,70 300,50 C350,30 350,70 400,50' stroke='white' stroke-width='3' fill='none'/%3E%3Cpath d='M0,100 C50,80 50,120 100,100 C150,80 150,120 200,100 C250,80 250,120 300,100 C350,80 350,120 400,100' stroke='white' stroke-width='3' fill='none'/%3E%3Cpath d='M0,150 C50,130 50,170 100,150 C150,130 150,170 200,150 C250,130 250,170 300,150 C350,130 350,170 400,150' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+  background-size: 200%;
+  background-position: 0 center;
+}
+
+.card-pattern.dots {
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='3' fill='white'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
+}
+
+.card-front {
+  position: relative;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+  box-sizing: border-box;
+}
+
+.card-badge {
+  margin-bottom: 2rem;
+}
+
+.icon-badge {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icon-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.card-pedagogique .icon-badge svg {
+  color: #6c5ce7;
+}
+
+.card-innovation .icon-badge svg {
+  color: #fff;
+}
+
+.card-creatif .icon-badge svg {
+  color: #000;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.card-pedagogique .card-title,
+.card-pedagogique .card-description {
+  color: #111;
+}
+
+.card-innovation .card-title,
+.card-innovation .card-description {
+  color: #fff;
+}
+
+.card-creatif .card-title,
+.card-creatif .card-description {
+  color: #111;
+}
+
+.card-separator {
+  width: 40px;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.7);
+  margin: 0.5rem 0 1rem 0;
+  border-radius: 10px;
+}
+
+.card-pedagogique .card-separator {
+  background-color: #6c5ce7;
+}
+
+.card-innovation .card-separator {
+  background-color: #fff;
+}
+
+.card-creatif .card-separator {
+  background-color: #111;
+}
+
+.card-description {
+  font-size: 1rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* Media queries pour la responsivité */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .mood-tags {
+    position: relative;
+    top: 0;
+    right: 0;
+    transform: none;
+    margin: 2rem 0;
+  }
+  
+  .approche-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .approche-card {
+    height: 300px;
+  }
+}

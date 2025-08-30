@@ -1,0 +1,538 @@
+/* ===== HEADER STYLES ===== */
+:root {
+    --color-white: #ffffff;
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-accent: #f59e0b;
+    --color-accent-light: #fbbf24;
+    --color-text: #1f2937;
+    --color-gray-light: #f3f4f6;
+    --color-gray-border: #e5e7eb;
+    --header-height: 80px;
+    --spacing-sm: 15px;
+    --spacing-md: 30px;
+    --dropdown-width: 220px;
+    --glow-color: rgba(245, 158, 11, 0.4);
+    --shadow-intense: 0 20px 40px rgba(245, 158, 11, 0.25);
+}
+
+.site-header {
+    background: var(--color-white);
+    height: var(--header-height);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    position: relative;
+    overflow: visible; /* Changé de hidden à visible */
+}
+
+/* Barre de couleur subtile en haut du header */
+.site-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-primary));
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: -200% 0; }
+    50% { background-position: 200% 0; }
+}
+
+.navigation {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.logo-container img {
+    height: 40px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-container img:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link:hover {
+    color: var(--color-primary-dark);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.nav-link.active {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    border-radius: 50%;
+}
+
+/* ===== DROPDOWN STYLES ULTRA SMART ===== */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    z-index: 2000; /* Ajouté z-index élevé */
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+    color: var(--color-white) !important;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    overflow: hidden;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+/* Effet de brillance au survol */
+.dropdown-toggle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.dropdown-toggle:hover::before {
+    left: 100%;
+}
+
+.dropdown-toggle:hover {
+    background: linear-gradient(135deg, var(--color-accent-light) 0%, var(--color-accent) 100%);
+    color: var(--color-white) !important;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-intense);
+    border-color: rgba(255,255,255,0.3);
+    filter: brightness(1.1);
+}
+
+.dropdown-arrow {
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: brightness(0) invert(1);
+    width: 12px;
+    height: 8px;
+}
+
+.dropdown.active .dropdown-arrow {
+    transform: rotate(180deg) scale(1.2);
+}
+
+.dropdown.active .dropdown-toggle {
+    border-radius: 12px 12px 0 0;
+    transform: translateY(0) scale(1.02);
+    box-shadow: 0 4px 20px var(--glow-color);
+}
+
+/* ===== MENU DROPDOWN RÉVOLUTIONNAIRE ===== */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: var(--dropdown-width);
+    background: rgba(255, 255, 255, 0.98); /* Opacité légèrement augmentée */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); /* Support Safari */
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 
+        0 20px 60px rgba(245, 158, 11, 0.3),
+        0 0 0 1px rgba(255,255,255,0.1) inset,
+        0 0 50px rgba(0, 0, 0, 0.15); /* Ombre supplémentaire */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px) scale(0.9);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 9999; /* Z-index très élevé */
+    padding: 16px 0;
+    margin-top: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+/* Barre colorée en haut du menu */
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+    background-size: 200% 100%;
+    animation: gradientShift 4s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.dropdown.active .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    animation: menuAppear 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes menuAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.8) rotateX(-15deg);
+    }
+    60% {
+        transform: translateY(5px) scale(1.05) rotateX(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+    }
+}
+
+/* Effet de particules en arrière-plan */
+.dropdown-menu::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    animation: particleFloat 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes particleFloat {
+    0%, 100% { opacity: 0.3; transform: translate(0, 0); }
+    50% { opacity: 0.6; transform: translate(10px, -5px); }
+}
+
+/* ===== ÉLÉMENTS DU MENU ULTRA SOPHISTIQUÉS ===== */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    margin: 2px 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 12px;
+    z-index: 2;
+}
+
+/* Effet de fond qui se déplace */
+.dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+}
+
+/* Flèche qui apparaît au survol */
+.dropdown-item::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    width: 0;
+    height: 0;
+    border-left: 8px solid var(--color-accent);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover::before {
+    width: 100%;
+}
+
+.dropdown-item:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.dropdown-item:hover {
+    color: var(--color-white);
+    transform: translateX(8px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+}
+
+/* Séparateurs intelligents entre les éléments */
+.dropdown-item:not(:last-child) {
+    position: relative;
+}
+
+.dropdown-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gray-border), transparent);
+    opacity: 0.5;
+}
+
+/* ===== ANIMATIONS D'ENTRÉE INDIVIDUELLES ===== */
+.dropdown-item:nth-child(1) { 
+    animation: slideInItem 0.5s ease-out 0.1s both; 
+}
+.dropdown-item:nth-child(2) { 
+    animation: slideInItem 0.5s ease-out 0.2s both; 
+}
+.dropdown-item:nth-child(3) { 
+    animation: slideInItem 0.5s ease-out 0.3s both; 
+}
+
+@keyframes slideInItem {
+    from {
+        opacity: 0;
+        transform: translateX(-30px) rotateY(-15deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg);
+    }
+}
+
+/* ===== AUTH LINKS ===== */
+.auth-links {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.sign-in,
+.sign-out {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+}
+
+.sign-in {
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+}
+
+.sign-in:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    transform: translateY(-1px);
+}
+
+.sign-out:hover {
+    color: var(--color-primary);
+    background: rgba(37, 99, 235, 0.1);
+    border-color: var(--color-primary);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .nav-links,
+    .auth-links {
+        gap: var(--spacing-sm);
+    }
+    
+    .dropdown-menu {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        height: 70px;
+        overflow: visible; /* Assurer la visibilité sur mobile aussi */
+    }
+    
+    .nav-link,
+    .sign-in,
+    .sign-out {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+    
+    .logo-container img {
+        height: 35px;
+    }
+    
+    .dropdown-menu {
+        min-width: 160px;
+        font-size: 14px;
+        border-radius: 0 6px 6px 6px;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        z-index: 9999; /* Maintenir z-index élevé sur mobile */
+    }
+    
+    .dropdown.active .dropdown-toggle {
+        border-radius: 6px 6px 0 0;
+    }
+    
+    .dropdown-item {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .dropdown-item:hover {
+        padding-left: 28px;
+    }
+    
+    /* Sur mobile, désactiver le hover automatique */
+    .dropdown:hover .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+    }
+    
+    .dropdown:hover .dropdown-toggle:not(.dropdown.active .dropdown-toggle) {
+        background: rgba(37, 99, 235, 0.1);
+    }
+}
+
+@media (max-width: 576px) {
+    .navigation {
+        padding: 0 15px;
+    }
+    
+    .nav-links {
+        gap: 10px;
+    }
+    
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+    
+    .dropdown-menu {
+        min-width: 140px;
+    }
+}
+
+/* ===== ANIMATIONS ADDITIONNELLES POUR LE DROPDOWN ===== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Effet de brillance qui traverse le menu */
+.dropdown-menu {
+    position: relative;
+    overflow: hidden;
+}
+
+.dropdown.active .dropdown-menu {
+    animation: fadeInDown 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Effet de glow subtil sur le toggle actif */
+.dropdown.active .dropdown-toggle {
+    position: relative;
+}
+
+.dropdown.active .dropdown-toggle::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+    border-radius: 14px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: rotateGlow 3s linear infinite;
+}
+
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

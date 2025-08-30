@@ -1,0 +1,25 @@
+:root {
+    /* Base display properties */
+    --root-width: 995.2px;
+    --root-height: 80.475px;
+    --root-display: block;
+    
+    /* Transitions and locale */
+    --root-transition-name: root;
+    --root-locale: "en-US";
+}
+
+html {
+    display: var(--root-display);
+    width: var(--root-width);
+    height: var(--root-height);
+    view-transition-name: var(--root-transition-name);
+    -webkit-locale: var(--root-locale);
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+    :root {
+        --root-width: 100%;
+    }
+}

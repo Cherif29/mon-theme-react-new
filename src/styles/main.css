@@ -1,0 +1,14 @@
+:root {
+    --primary-color: #0073aa;
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --spacing: 1rem;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}

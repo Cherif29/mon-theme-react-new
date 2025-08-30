@@ -1,0 +1,10 @@
+.user-avatar {
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    object-fit: cover;
+}
+
+.user-avatar[src="/wp-includes/images/blank.gif"] {
+    background-color: #e0e0e0;
+    border: 1px solid #ddd;
+}
